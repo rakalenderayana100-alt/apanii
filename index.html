@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untukmu, Selamanya ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --rose-primary: #e5989b;
+            --rose-dark: #b56576;
+            --cream-bg: #fffafb;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream-bg);
+            color: #4a4a4a;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-script { font-family: 'Sacramento', cursive; }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            background: radial-gradient(circle at center, #ffffff 0%, #fff0f3 100%);
+            box-sizing: border-box;
+        }
+
+        .page.active {
+            display: flex;
+            animation: fadeInBlur 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        #page4.active {
+            display: block;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        @keyframes fadeInBlur {
+            from { opacity: 0; filter: blur(10px); transform: scale(0.95); }
+            to { opacity: 1; filter: blur(0); transform: scale(1); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(181, 101, 118, 0.15);
+        }
+
+        .heart-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .btn-elegant {
+            background: #b56576;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 4px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-elegant:hover {
+            background: transparent;
+            color: #b56576;
+            border-color: #b56576;
+            transform: translateY(-2px);
+        }
+
+        /* Bouquet Photo Styles */
+        .bouquet-photo-wrapper {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 2rem;
+            position: relative;
+            animation: floatBouquet 5s ease-in-out infinite;
+        }
+
+        .bouquet-photo-frame {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 10px solid white;
+            border-bottom-width: 40px;
+            box-shadow: 0 15px 40px rgba(181, 101, 118, 0.2);
+            transform: rotate(-2deg);
+            background: white;
+        }
+
+        .bouquet-accent {
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Sacramento', cursive;
+            color: #b56576;
+            font-size: 1.2rem;
+            white-space: nowrap;
+        }
+
+        @keyframes floatBouquet {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        /* Butterfly and Flower Elements Halaman 4 */
+        .butterfly {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            z-index: 5;
+            transition: transform 0.1s linear;
+        }
+
+        .falling-flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 4;
+            animation: falling 10s linear infinite;
+        }
+
+        @keyframes falling {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Masonry Gallery Halaman 4 */
+        .photo-gallery-container {
+            column-count: 2;
+            column-gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+        @media (min-width: 768px) {
+            .photo-gallery-container { column-count: 3; }
+        }
+        @media (min-width: 1024px) {
+            .photo-gallery-container { column-count: 4; }
+        }
+
+        .photo-frame {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 12px 12px 35px 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transform: rotate(var(--rotation));
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+            width: 100%;
+        }
+
+        .photo-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+            z-index: 50;
+        }
+
+        .main-photo {
+            width: 280px;
+            height: 380px;
+            object-fit: cover;
+            border: 12px solid white;
+            box-shadow: 0 15px 35px rgba(181, 101, 118, 0.2);
+        }
+
+        #music-indicator {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            z-index: 100;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px rgba(181, 101, 118, 0.15);
+            font-size: 12px;
+            color: #b56576;
+            border: 1px solid #fce4ec;
+        }
+        .bar { width: 3px; height: 12px; background: #b56576; animation: musicWave 1s infinite; }
+        @keyframes musicWave { 0%, 100% { height: 4px; } 50% { height: 15px; } }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartBg"></div>
+    <div id="page4-decorations" class="fixed inset-0 pointer-events-none z-0 overflow-hidden hidden"></div>
+
+    <audio id="audioPage2" loop><source src="lagu5.mp3" type="audio/mpeg"></audio>
+    <audio id="audioPage3" loop><source src="lagu4.mp3" type="audio/mpeg"></audio>
+    <audio id="audioPage4" loop><source src="lagu3.mp3" type="audio/mpeg"></audio>
+
+    <div id="music-indicator">
+        <div class="flex gap-1">
+            <div class="bar" style="animation-delay: 0.1s"></div>
+            <div class="bar" style="animation-delay: 0.2s"></div>
+            <div class="bar" style="animation-delay: 0.3s"></div>
+        </div>
+        <span id="track-name" class="font-serif italic"></span>
+    </div>
+
+    <!-- PAGE 1: PEMBUKA -->
+    <div id="page1" class="page active">
+        <div class="z-10 flex flex-col items-center">
+            <h2 class="font-serif italic text-xl mb-12 tracking-[0.3em] uppercase opacity-70">HAYOO APA INI</h2>
+            <div class="relative cursor-pointer transition-transform hover:scale-105" onclick="goToPageWithMusic(2)">
+                <img src="poto1.jpeg" alt="Foto Utama" class="main-photo">
+                <div class="absolute -bottom-5 -right-5 w-16 h-16 bg-[#b56576] rounded-full flex items-center justify-center text-white text-2xl shadow-lg">❤</div>
+            </div>
+            <p class="mt-16 font-serif italic text-gray-400 animate-pulse text-sm">klik potonya</p>
+        </div>
+    </div>
+
+    <!-- PAGE 2: PESAN DENGAN FOTO BUKET KAMU -->
+    <div id="page2" class="page">
+        <div class="max-w-2xl glass-card p-10 md:p-16 rounded-lg relative overflow-hidden">
+            <div class="bouquet-photo-wrapper">
+                <img src="buket.jpeg" alt="Buket Bunga" class="bouquet-photo-frame">
+                <div class="bouquet-accent"></div>
+            </div>
+
+            <h2 class="text-4xl md:text-5xl font-script text-[#b56576] mb-6"></h2>
+            <div class="space-y-4 font-serif text-lg leading-relaxed text-gray-600 italic">
+                <p>"Happy valentine days enokk . di hari spesial ini mungkin saya dah takda kat dalam hidup awak .. tapi sya harap awak selalu dpt cinta dan kasih sayang dari org sekeliling awak . i miss you so much my greatest love and i love you the most my sweet girl.."</p>
+            .</p>
+            </div>
+            <div class="mt-10">
+                <button onclick="goToPageWithMusic(3)" class="btn-elegant">kalau mau lanjut klik disini</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3: PERTANYAAN -->
+    <div id="page3" class="page">
+        <div class="z-10">
+            <h3 class="font-serif italic text-xl text-gray-400 mb-4 tracking-widest uppercase">Permintaan Tulus</h3>
+            <h2 class="text-6xl md:text-7xl font-script text-[#b56576] mb-16 px-4">apakah masih mau berlanjut?</h2>
+            <div class="flex flex-col md:flex-row gap-8 justify-center items-center h-20">
+                <button onclick="celebrateAndFinish()" class="btn-elegant px-16">mauu laa</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" class="text-gray-400 font-serif italic border-b border-gray-200 cursor-pointer">gamauu gamauu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 4: GALERI DENGAN DEKORASI KUPU-KUPU & BUNGA -->
+    <div id="page4" class="page pt-24">
+        <div class="max-w-6xl mx-auto px-6 mb-24 relative">
+            <div class="text-center mb-20">
+                <div class="text-[#b56576] text-4xl mb-4">❦</div>
+                <h1 class="text-6xl md:text-7xl font-script text-[#b56576] mb-4">Galeri Kenangan Kita</h1>
+                <p class="font-serif italic text-gray-400">Setiap foto di bawah ini adalah cerita kita yang takkan terlupakan.</p>
+            </div>
+            <div class="photo-gallery-container">
+                <div class="photo-frame" style="--rotation: -2deg">
+                    <img src="poto5.jpeg" alt="Foto Galeri 1">
+                    <p class="mt-4 text-xs font-serif italic text-gray-400">Pertama kali deket</p>
+                </div>
+                <div class="photo-frame" style="--rotation: 3deg">
+                    <img src="poto2.jpeg" alt="Foto Galeri 2">
+                    <p class="mt-4 text-xs font-serif italic text-gray-400"></p>
+                </div>
+                <div class="photo-frame" style="--rotation: -1deg"><img src="poto3.jpeg" alt="Foto Galeri 3"></div>
+                <div class="photo-frame" style="--rotation: 4deg"><img src="poto4.jpeg" alt="Foto Galeri 4"></div>
+                <div class="photo-frame" style="--rotation: -4deg"><img src="poto6.jpeg" alt="Foto Galeri 5"></div>
+                <div class="photo-frame" style="--rotation: 2deg"><img src="poto7.jpeg" alt="Foto Galeri 6"></div>
+                <div class="photo-frame" style="--rotation: -3deg"><img src="poto8.jpeg" alt="Foto Galeri 7"></div>
+                <div class="photo-frame" style="--rotation: 1deg"><img src="poto9.jpeg" alt="Foto Galeri 8"></div>
+            </div>
+            <div class="mt-24 p-12 bg-white shadow-sm italic font-serif text-[#b56576] border-double border-4 border-rose-50 text-center relative z-20">
+                <p class="text-2xl md:text-3xl mb-4">"kalau aku ada salah coba untuk intropeksi dirimu yaa ."</p>
+                <p class="text-xs uppercase tracking-widest text-gray-400">— Rispekkkk</p>
+            </div>
+            <button onclick="resetAll()" class="mt-16 mb-12 text-xs text-gray-300 tracking-widest uppercase hover:text-rose-400">Mulai Dari Awal</button>
+        </div>
+    </div>
+
+    <script>
+        let decorationIntervals = [];
+
+        function stopAllMusic() {
+            document.querySelectorAll('audio').forEach(audio => { audio.pause(); audio.currentTime = 0; });
+        }
+
+        function playTrack(pageNum) {
+            stopAllMusic();
+            const track = document.getElementById('audioPage' + pageNum);
+            const indicator = document.getElementById('music-indicator');
+            const trackName = document.getElementById('track-name');
+            if (track) {
+                track.play().catch(e => console.log("Interaksi diperlukan"));
+                indicator.style.display = 'flex';
+                const names = {2: "Puisi Lembut", 3: "Melodi Penantian", 4: "Perayaan Cinta"};
+                trackName.innerText = names[pageNum];
+            } else { indicator.style.display = 'none'; }
+        }
+
+        function goToPageWithMusic(pageNum) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById('page' + pageNum);
+            targetPage.classList.add('active');
+            
+            // Atur dekorasi khusus Halaman 4
+            const decorLayer = document.getElementById('page4-decorations');
+            if (pageNum === 4) {
+                decorLayer.classList.remove('hidden');
+                startPage4Decorations();
+            } else {
+                decorLayer.classList.add('hidden');
+                clearDecorations();
+            }
+
+            playTrack(pageNum);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startPage4Decorations() {
+            clearDecorations();
+            // Buat kupu-kupu secara berkala
+            decorationIntervals.push(setInterval(createButterfly, 3000));
+            // Buat bunga melayang secara berkala
+            decorationIntervals.push(setInterval(createFallingFlower, 1500));
+            
+            // Inisialisasi awal
+            for(let i=0; i<3; i++) createButterfly();
+            for(let i=0; i<5; i++) createFallingFlower();
+        }
+
+        function clearDecorations() {
+            decorationIntervals.forEach(clearInterval);
+            decorationIntervals = [];
+            const decorLayer = document.getElementById('page4-decorations');
+            decorLayer.innerHTML = '';
+        }
+
+        function createButterfly() {
+            const decorLayer = document.getElementById('page4-decorations');
+            if (decorLayer.classList.contains('hidden')) return;
+
+            const butterfly = document.createElement('div');
+            butterfly.className = 'butterfly';
+            
+            // SVG Kupu-kupu lucu
+            butterfly.innerHTML = `
+                <svg viewBox="0 0 100 100" fill="#b56576" opacity="0.6">
+                    <path d="M50 50 C20 20 10 40 10 50 C10 60 20 80 50 50 Z">
+                        <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="20 50 50" dur="0.2s" repeatCount="indefinite" />
+                    </path>
+                    <path d="M50 50 C80 20 90 40 90 50 C90 60 80 80 50 50 Z">
+                        <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="-20 50 50" dur="0.2s" repeatCount="indefinite" />
+                    </path>
+                </svg>
+            `;
+
+            const startY = Math.random() * 80 + 10;
+            butterfly.style.top = startY + 'vh';
+            butterfly.style.left = '-50px';
+            decorLayer.appendChild(butterfly);
+
+            // Animasi terbang zig-zag
+            let posX = -50;
+            let time = 0;
+            const speed = 2 + Math.random() * 2;
+            const amplitude = 30 + Math.random() * 50;
+
+            const fly = setInterval(() => {
+                posX += speed;
+                time += 0.05;
+                butterfly.style.left = posX + 'px';
+                butterfly.style.top = (startY + Math.sin(time) * (amplitude/10)) + 'vh';
+                
+                if (posX > window.innerWidth + 50) {
+                    clearInterval(fly);
+                    butterfly.remove();
+                }
+            }, 30);
+        }
+
+        function createFallingFlower() {
+            const decorLayer = document.getElementById('page4-decorations');
+            if (decorLayer.classList.contains('hidden')) return;
+
+            const flower = document.createElement('div');
+            flower.className = 'falling-flower';
+            const size = 15 + Math.random() * 20;
+            flower.style.width = size + 'px';
+            flower.style.height = size + 'px';
+            flower.style.left = Math.random() * 100 + 'vw';
+            
+            // Emoji bunga atau SVG kelopak
+            const flowers = ['🌸', '🌺', '🌷', '🌹', '✨'];
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.fontSize = size + 'px';
+            flower.style.opacity = 0.4 + Math.random() * 0.4;
+            
+            decorLayer.appendChild(flower);
+            setTimeout(() => flower.remove(), 10000);
+        }
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 100);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 100);
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.max(20, x) + 'px';
+            noBtn.style.top = Math.max(20, y) + 'px';
+        }
+
+        function celebrateAndFinish() {
+            const duration = 10 * 1000;
+            const animationEnd = Date.now() + duration;
+            const interval = setInterval(function() {
+                const timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                confetti({ particleCount: 30, origin: { x: Math.random(), y: Math.random() - 0.2 }, colors: ['#e5989b', '#b56576', '#ffc1cc'] });
+            }, 250);
+            goToPageWithMusic(4);
+        }
+
+        function resetAll() {
+            stopAllMusic();
+            document.getElementById('music-indicator').style.display = 'none';
+            document.getElementById('noBtn').style.position = 'static';
+            goToPageWithMusic(1);
+        }
+
+        function createHeart() {
+            const heartBg = document.getElementById('heartBg');
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.className = 'absolute text-rose-200 pointer-events-none transition-all duration-[4000ms]';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '105vh';
+            heart.style.opacity = Math.random() * 0.4;
+            heart.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            heartBg.appendChild(heart);
+            setTimeout(() => { heart.style.transform = `translateY(-115vh) rotate(${Math.random() * 360}deg)`; }, 100);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 450);
+    </script>
+</body>
+</html>
